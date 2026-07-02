@@ -5,7 +5,7 @@
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.0%2B-orange.svg)](https://pytorch.org/)
 
-**Bridge-VQA** is a lightweight, high-performance open-source Multimodal Visual Question Answering (VQA) framework. It bridges a frozen **CLIP** visual-text encoder with a 4-bit quantized **Phi-2** Large Language Model using a custom **Dual-Attention Bridge Network** (Cross-Attention + Self-Attention) and Parameter-Efficient Fine-Tuning (PEFT LoRA).
+**Bridge-VQA** is a lightweight, high-performance open-source Multimodal Visual Question Answering (VQA) framework. It bridges a frozen **CLIP** visual-text encoder with a 4-bit quantized **Phi-2** Large Language Model using a custom **Dual-Attention Residual Bridge Network** (Cross-Attention + Self-Attention with residual skip connections) and Parameter-Efficient Fine-Tuning (PEFT LoRA).
 
 The model weights are uploaded and directly accessible on Hugging Face Hub at [`Sagnik2003/Bridge-VQA`](https://huggingface.co/Sagnik2003/Bridge-VQA).
 
@@ -13,7 +13,7 @@ The model weights are uploaded and directly accessible on Hugging Face Hub at [`
 
 ## 🌟 Key Features
 
-- **Dual-Attention Bridge**: Questions attend to image feature patches via Cross-Attention, followed by Self-Attention over fused multimodal embeddings to build rich context prefixes.
+- **Dual-Attention Residual Bridge**: Questions attend to image feature patches via Cross-Attention, followed by Self-Attention over fused multimodal embeddings with residual skip connections (`queries + cross_attn` and `fused1 + self_attn`) to preserve signal fidelity.
 - **Efficient Fine-Tuning**: Keeps heavy backbone weights (CLIP & 4-bit Phi-2) frozen while training only lightweight bridge layers and low-rank adapter deltas (LoRA).
 - **Hugging Face Native**: Seamless integration with `AutoModel.from_pretrained("Sagnik2003/Bridge-VQA", trust_remote_code=True)`.
 - **Threaded DataLoader & Trainer**: Built-in Windows-safe multithreaded prefetching and custom parameter saving routines to prevent worker deadlocks and disk bloat.
@@ -34,12 +34,21 @@ flowchart TD
         T["CLIP Text Model"]
     end
 
-    subgraph Bridge ["Trainable Dual-Attention Bridge"]
+    subgraph Bridge ["Trainable Dual-Attention Bridge with Residual Connections"]
         Proj["Linear Text Projection (512 -> 768)"]
-        Cross["Cross-Attention (Query: Text, Key/Value: Image)"]
-        Norm1["LayerNorm 1"]
-        Self["Self-Attention + Padding Mask"]
-        Norm2["LayerNorm 2"]
+        
+        subgraph Block1 ["Cross-Attention Block"]
+            Cross["Cross-Attention\n(Query: Text, Key/Value: Image)"]
+            Add1(("+ Residual 1"))
+            Norm1["LayerNorm 1"]
+        end
+        
+        subgraph Block2 ["Self-Attention Block"]
+            Self["Self-Attention\n(Fused Tokens + Mask)"]
+            Add2(("+ Residual 2"))
+            Norm2["LayerNorm 2"]
+        end
+        
         Fusion["Linear Fusion Projection (768 -> 2560)"]
         Norm3["LayerNorm 3"]
     end
@@ -55,11 +64,19 @@ flowchart TD
     I --> V
     Q --> T
     T --> Proj
-    Proj --> Cross
-    V --> Cross
-    Cross --> Norm1
+    
+    V -->|"Key / Value"| Cross
+    Proj -->|"Query"| Cross
+    
+    Proj -->|"Skip (Residual)"| Add1
+    Cross --> Add1
+    Add1 --> Norm1
+    
     Norm1 --> Self
-    Self --> Norm2
+    Norm1 -->|"Skip (Residual)"| Add2
+    Self --> Add2
+    Add2 --> Norm2
+    
     Norm2 --> Fusion
     Fusion --> Norm3
     Norm3 -->|"Multimodal Prefix Embeddings"| Phi2
