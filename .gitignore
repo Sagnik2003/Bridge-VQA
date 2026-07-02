@@ -1,0 +1,32 @@
+# Byte-compiled / optimized files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Large Model Weights & Checkpoints (Hosted on Hugging Face: Sagnik2003/Bridge-VQA)
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.rar
+*.tar.gz
+bridge-vqa-checkpoints/
+bridge-vqa-final/
+saved-models/
+
+# Datasets & Cached Tensors
+*.csv
+Dataset/
+images/
+
+# Environments & Logs
+.env
+venv/
+env/
+*.log
+
+# IDE / OS specific
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
