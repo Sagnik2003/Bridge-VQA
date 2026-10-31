@@ -30,3 +30,10 @@ env/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Benchmark data, predictions & env (regenerate with benchmarks/download_data.py + run_all.sh)
+benchmarks/data/
+benchmarks/preds/
+benchmarks/preds_smoke/
+benchmarks/logs/
+benchmarks/.venv/

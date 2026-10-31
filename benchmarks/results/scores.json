@@ -1,0 +1,274 @@
+{
+ "blip2/gqa_testdev": {
+  "n": 12578,
+  "metric": "em",
+  "overall": 32.06,
+  "empty_preds": 0,
+  "by_category": {
+   "query": {
+    "n": 6805,
+    "acc": 21.45
+   },
+   "verify": {
+    "n": 2252,
+    "acc": 57.82
+   },
+   "logical": {
+    "n": 1803,
+    "acc": 50.58
+   },
+   "choose": {
+    "n": 1129,
+    "acc": 12.31
+   },
+   "compare": {
+    "n": 589,
+    "acc": 37.18
+   }
+  }
+ },
+ "blip2/okvqa_val": {
+  "n": 5046,
+  "metric": "vqa",
+  "overall": 29.87,
+  "empty_preds": 1,
+  "by_category": {
+   "Plants and Animals": {
+    "n": 860,
+    "acc": 29.19
+   },
+   "Vehicles and Transportation": {
+    "n": 813,
+    "acc": 27.28
+   },
+   "Cooking and Food": {
+    "n": 805,
+    "acc": 28.22
+   },
+   "Other": {
+    "n": 619,
+    "acc": 31.41
+   },
+   "Sports and Recreation": {
+    "n": 567,
+    "acc": 34.64
+   },
+   "People and Everyday life": {
+    "n": 428,
+    "acc": 27.2
+   },
+   "Objects, Material and Clothing": {
+    "n": 428,
+    "acc": 29.3
+   },
+   "Brands, Companies and Products": {
+    "n": 172,
+    "acc": 34.88
+   },
+   "Geography, History, Language and Culture": {
+    "n": 141,
+    "acc": 36.03
+   },
+   "Weather and Climate": {
+    "n": 129,
+    "acc": 35.19
+   },
+   "Science and Technology": {
+    "n": 84,
+    "acc": 22.14
+   }
+  }
+ },
+ "blip2/textvqa_val": {
+  "n": 5000,
+  "metric": "vqa",
+  "overall": 24.66,
+  "empty_preds": 62,
+  "by_category": {
+   "all": {
+    "n": 5000,
+    "acc": 24.66
+   }
+  }
+ },
+ "blip2/vizwiz_val": {
+  "n": 4319,
+  "metric": "vqa",
+  "overall": 22.23,
+  "empty_preds": 7,
+  "by_category": {
+   "other": {
+    "n": 2691,
+    "acc": 26.41
+   },
+   "unanswerable": {
+    "n": 1385,
+    "acc": 8.28
+   },
+   "yes/no": {
+    "n": 195,
+    "acc": 67.38
+   },
+   "number": {
+    "n": 48,
+    "acc": 6.67
+   }
+  }
+ },
+ "blip2/vqav2_val": {
+  "n": 214354,
+  "metric": "vqa",
+  "overall": 48.81,
+  "empty_preds": 192,
+  "by_category": {
+   "other": {
+    "n": 105679,
+    "acc": 42.1
+   },
+   "yes/no": {
+    "n": 80541,
+    "acc": 68.43
+   },
+   "number": {
+    "n": 28134,
+    "acc": 17.85
+   }
+  }
+ },
+ "bridgevqa/gqa_testdev": {
+  "n": 12578,
+  "metric": "em",
+  "overall": 34.55,
+  "empty_preds": 0,
+  "by_category": {
+   "query": {
+    "n": 6805,
+    "acc": 24.7
+   },
+   "verify": {
+    "n": 2252,
+    "acc": 52.31
+   },
+   "logical": {
+    "n": 1803,
+    "acc": 47.31
+   },
+   "choose": {
+    "n": 1129,
+    "acc": 35.08
+   },
+   "compare": {
+    "n": 589,
+    "acc": 40.41
+   }
+  }
+ },
+ "bridgevqa/okvqa_val": {
+  "n": 5046,
+  "metric": "vqa",
+  "overall": 31.87,
+  "empty_preds": 2,
+  "by_category": {
+   "Plants and Animals": {
+    "n": 860,
+    "acc": 30.09
+   },
+   "Vehicles and Transportation": {
+    "n": 813,
+    "acc": 28.19
+   },
+   "Cooking and Food": {
+    "n": 805,
+    "acc": 33.74
+   },
+   "Other": {
+    "n": 619,
+    "acc": 31.34
+   },
+   "Sports and Recreation": {
+    "n": 567,
+    "acc": 37.88
+   },
+   "People and Everyday life": {
+    "n": 428,
+    "acc": 31.5
+   },
+   "Objects, Material and Clothing": {
+    "n": 428,
+    "acc": 27.76
+   },
+   "Brands, Companies and Products": {
+    "n": 172,
+    "acc": 31.05
+   },
+   "Geography, History, Language and Culture": {
+    "n": 141,
+    "acc": 34.18
+   },
+   "Weather and Climate": {
+    "n": 129,
+    "acc": 49.46
+   },
+   "Science and Technology": {
+    "n": 84,
+    "acc": 25.0
+   }
+  }
+ },
+ "bridgevqa/textvqa_val": {
+  "n": 5000,
+  "metric": "vqa",
+  "overall": 7.64,
+  "empty_preds": 42,
+  "by_category": {
+   "all": {
+    "n": 5000,
+    "acc": 7.64
+   }
+  }
+ },
+ "bridgevqa/vizwiz_val": {
+  "n": 4319,
+  "metric": "vqa",
+  "overall": 15.46,
+  "empty_preds": 5,
+  "by_category": {
+   "other": {
+    "n": 2691,
+    "acc": 15.46
+   },
+   "unanswerable": {
+    "n": 1385,
+    "acc": 8.77
+   },
+   "yes/no": {
+    "n": 195,
+    "acc": 65.85
+   },
+   "number": {
+    "n": 48,
+    "acc": 3.96
+   }
+  }
+ },
+ "bridgevqa/vqav2_val": {
+  "n": 214354,
+  "metric": "vqa",
+  "overall": 56.88,
+  "empty_preds": 69,
+  "by_category": {
+   "other": {
+    "n": 105679,
+    "acc": 46.88
+   },
+   "yes/no": {
+    "n": 80541,
+    "acc": 75.81
+   },
+   "number": {
+    "n": 28134,
+    "acc": 40.22
+   }
+  }
+ }
+}

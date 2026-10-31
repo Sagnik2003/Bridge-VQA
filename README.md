@@ -85,6 +85,31 @@ flowchart TD
 
 ---
 
+## 📊 Benchmark Results
+
+Bridge-VQA was evaluated on VQAv2 (in-domain) and four zero-shot transfer sets. BLIP-2 OPT-2.7B, a similar frozen-encoder → bridge → frozen-2.7B-LLM design, ran zero-shot through the same harness as a reference. Each score covers the full split.
+
+| Benchmark | Split | # Questions | Metric | Bridge-VQA | BLIP-2 OPT-2.7B (zero-shot) |
+|---|---|---:|---|---:|---:|
+| **VQAv2** | val2014 | 214,354 | VQA acc | **56.88** | 48.81 |
+| OK-VQA | val | 5,046 | VQA acc | **31.87** | 29.87 |
+| GQA | testdev-balanced | 12,578 | exact match | **34.55** | 32.06 |
+| VizWiz | val | 4,319 | VQA acc | 15.46 | **22.23** |
+| TextVQA | val | 5,000 | VQA acc | 7.64 | **24.66** |
+
+**VQAv2 val by answer type**
+
+| Answer type | # Questions | Bridge-VQA | BLIP-2 OPT-2.7B |
+|---|---:|---:|---:|
+| yes/no | 80,541 | **75.81** | 68.43 |
+| number | 28,134 | **40.22** | 17.85 |
+| other | 105,679 | **46.88** | 42.10 |
+| **overall** | 214,354 | **56.88** | 48.81 |
+
+BLIP-2 runs zero-shot, while Bridge-VQA was fine-tuned on VQAv2. Full details are in [`benchmarks/README.md`](benchmarks/README.md).
+
+---
+
 ## 🚀 Quickstart & Installation
 
 ### 1. Clone the Repository
@@ -198,10 +223,11 @@ Bridge-VQA/
 ├── .gitignore                # Weight, dataset, and cache exclusion rules
 ├── train.py                  # CLI script for fine-tuning Bridge-VQA
 ├── inference.py              # CLI script for single-sample inference
-└── src/
-    ├── __init__.py           # Package exports
-    ├── dataset.py            # Data loading, pixel prefetching, and collator
-    └── utils.py              # ThreadedDataLoader & custom parameter saver
+├── src/
+│   ├── __init__.py           # Package exports
+│   ├── dataset.py            # Data loading, pixel prefetching, and collator
+│   └── utils.py              # ThreadedDataLoader & custom parameter saver
+└── benchmarks/               # VQAv2 / OK-VQA / GQA / VizWiz / TextVQA evaluation harness & results
 ```
 
 ---
