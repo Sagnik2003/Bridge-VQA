@@ -223,6 +223,8 @@ Bridge-VQA/
 ├── .gitignore                # Weight, dataset, and cache exclusion rules
 ├── train.py                  # CLI script for fine-tuning Bridge-VQA
 ├── inference.py              # CLI script for single-sample inference
+├── hub/
+│   └── modeling_bridgevqa.py # Remote code published to the Hugging Face Hub (AutoModel)
 ├── src/
 │   ├── __init__.py           # Package exports
 │   ├── dataset.py            # Data loading, pixel prefetching, and collator

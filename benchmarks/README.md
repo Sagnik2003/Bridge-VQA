@@ -60,9 +60,17 @@ Per-category numbers for every set, including OK-VQA's knowledge categories, are
 - The bridge runs under bf16 autocast.
 - The input is the raw question with no prompt template. Decoding is greedy, with at most 16 new tokens.
 
-Two differences from the Hub's `modeling_bridgevqa.py`:
-1. **Precision.** The Hub code loads Phi-2 in fp16, unquantized. That differs from the 4-bit base the LoRA adapter was trained on.
-2. **Padding.** The Hub code's `generate` drops the self-attention `key_padding_mask` and treats padded prefix tokens as real. That is harmless at batch size 1 but corrupts batched inference. This harness groups questions by CLIP token length so the prefix is never padded, which keeps batched outputs identical to batch-size-1 outputs under the training-time masks.
+Questions are grouped by CLIP token length, so the prefix is never padded and batched outputs match batch-size-1 outputs.
+
+**Hub code fixes.** The original Hub `modeling_bridgevqa.py` differed from training in three ways, measured on the same 3,000 VQAv2 val questions:
+
+| Issue in the original Hub code | Effect | Fix in [`hub/modeling_bridgevqa.py`](../hub/modeling_bridgevqa.py) |
+|---|---|---|
+| CLIP in fp16, bridge in fp32 | The README Quickstart crashed with a dtype mismatch | Bridge inputs are cast to the bridge dtype; CLIP and the bridge default to fp32 |
+| Phi-2 in fp16, unquantized | −0.36 acc; 15% of answers changed | Phi-2 loads in 4-bit NF4 as trained (pass `load_in_4bit=False` on CPU) |
+| No padding mask in `generate` | Batched inference: −0.30 acc, 13% of answers changed, empty answers | `key_padding_mask` restored; the prefix mask comes from `clip_attention_mask`, with padding moved to the left |
+
+With the fix, padded batches of 64 score 55.99 against 55.92 for this harness. 3.6% of answers differ, which matches the bf16 noise between batch sizes.
 
 **BLIP-2 OPT-2.7B** (`Salesforce/blip2-opt-2.7b`) is run zero-shot with the paper/LAVIS recipe: the prompt `Question: {q} Short answer:`, beam size 5, length penalty −1, and at most 10 new tokens. On the full VQAv2 val split it scores 48.81, against 50.1 reported in the BLIP-2 paper (which used LAVIS). The 1.3-point gap is in the usual range for the Hugging Face port.
 
