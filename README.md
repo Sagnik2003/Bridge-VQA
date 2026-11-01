@@ -22,66 +22,7 @@ The model weights are uploaded and directly accessible on Hugging Face Hub at [`
 
 ## 🏗️ Architecture
 
-```mermaid
-flowchart TD
-    subgraph Input ["Multimodal Input"]
-        I["Image (224x224)"]
-        Q["Question Text"]
-    end
-
-    subgraph Encoders ["Frozen Backbones"]
-        V["CLIP Vision Model"]
-        T["CLIP Text Model"]
-    end
-
-    subgraph Bridge ["Trainable Dual-Attention Bridge with Residual Connections"]
-        Proj["Linear Text Projection (512 -> 768)"]
-        
-        subgraph Block1 ["Cross-Attention Block"]
-            Cross["Cross-Attention\n(Query: Text, Key/Value: Image)"]
-            Add1(("+ Residual 1"))
-            Norm1["LayerNorm 1"]
-        end
-        
-        subgraph Block2 ["Self-Attention Block"]
-            Self["Self-Attention\n(Fused Tokens + Mask)"]
-            Add2(("+ Residual 2"))
-            Norm2["LayerNorm 2"]
-        end
-        
-        Fusion["Linear Fusion Projection (768 -> 2560)"]
-        Norm3["LayerNorm 3"]
-    end
-
-    subgraph LLM ["Quantized Language Model"]
-        Phi2["Phi-2 2.7B LLM (4-bit NF4 + PEFT LoRA)"]
-    end
-
-    subgraph Output ["Answer Generation"]
-        A["Predicted Answer"]
-    end
-
-    I --> V
-    Q --> T
-    T --> Proj
-    
-    V -->|"Key / Value"| Cross
-    Proj -->|"Query"| Cross
-    
-    Proj -->|"Skip (Residual)"| Add1
-    Cross --> Add1
-    Add1 --> Norm1
-    
-    Norm1 --> Self
-    Norm1 -->|"Skip (Residual)"| Add2
-    Self --> Add2
-    Add2 --> Norm2
-    
-    Norm2 --> Fusion
-    Fusion --> Norm3
-    Norm3 -->|"Multimodal Prefix Embeddings"| Phi2
-    Phi2 --> A
-```
+<p align="center"><img src="docs/architecture.svg" alt="Bridge-VQA architecture" width="100%"></p>
 
 ---
 
@@ -223,6 +164,8 @@ Bridge-VQA/
 ├── .gitignore                # Weight, dataset, and cache exclusion rules
 ├── train.py                  # CLI script for fine-tuning Bridge-VQA
 ├── inference.py              # CLI script for single-sample inference
+├── docs/
+│   └── architecture.svg      # Architecture diagram
 ├── hub/
 │   └── modeling_bridgevqa.py # Remote code published to the Hugging Face Hub (AutoModel)
 ├── src/
